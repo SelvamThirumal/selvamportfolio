@@ -1,15 +1,20 @@
-import { useRef, useState, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Points, PointMaterial, Preload } from '@react-three/drei';
-import * as random from 'maath/random/dist/maath-random.esm';
+import { useRef, useState, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { Points, PointMaterial, Preload } from "@react-three/drei";
+import * as random from "maath/random/dist/maath-random.esm";
 
 /* ⭐ STAR FIELD */
 function StarField(props) {
   const ref = useRef();
 
-  // ✅ FIX: XYZ coordinates → 5000 * 3
+  // 📱 Mobile performance: slightly fewer stars
+  const count =
+    typeof window !== "undefined" && window.innerWidth < 768
+      ? 3000
+      : 5000;
+
   const [sphere] = useState(() =>
-    random.inSphere(new Float32Array(5000 * 3), { radius: 1.2 })
+    random.inSphere(new Float32Array(count * 3), { radius: 1.2 })
   );
 
   useFrame((state, delta) => {
@@ -37,8 +42,11 @@ function StarField(props) {
 export default function Scene() {
   return (
     <div className="fixed inset-0 -z-10 w-full h-full bg-[#020617]">
-      <Canvas camera={{ position: [0, 0, 1] }}>
-
+      <Canvas
+        camera={{ position: [0, 0, 1] }}
+        dpr={[1, 2]}                 // 📱 Mobile GPU safe
+        performance={{ min: 0.5 }}   // Auto reduce load if slow
+      >
         <Suspense fallback={null}>
           <StarField />
         </Suspense>
