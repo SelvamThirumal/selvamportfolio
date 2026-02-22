@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #3b82f6; /* Bright Blue */
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  background-color: #010409; /* Deep Black for better contrast */
+  color: #ffffff; /* Pure White text */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Paragraphs innum clear-ah theriya */
+p {
+  color: #d1d5db; /* Light gray for readability */
+  line-height: 1.6;
+}
