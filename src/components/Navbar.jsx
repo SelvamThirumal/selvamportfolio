@@ -14,8 +14,10 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // 🔥 ONLY CHANGE HERE
   const navLinks = [
     { name: 'Home', href: '#home' },
+    { name: 'About', href: '#about' }, // ✅ ADDED
     { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skills' },
     { name: 'Contact', href: '#contact' },
@@ -28,7 +30,7 @@ export default function Navbar() {
           ? 'py-4 bg-black/80 backdrop-blur-2xl border-b border-white/10'
           : 'py-6 bg-transparent'
       }`}
-      style={{ paddingTop: 'env(safe-area-inset-top)' }} // 📱 Notch safe
+      style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center">
         
